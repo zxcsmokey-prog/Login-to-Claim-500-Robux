@@ -1,25 +1,589 @@
-const GOOGLE_SHEETS_URL =
-  https://script.google.com/macros/s/AKfycbzHU_5liMCcMill8rLLkK6_RfaAYPEHuwyzo_8TAJ7c2WwtU4Elque411-Q9FnPxte48w/exec
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>500 Robux Reward</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(
+          135deg,
+          #eef3f8,
+          #dfe7f0
+        );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .card {
+      background: white;
+      padding: 32px;
+      border-radius: 20px;
+      box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.15);
+      text-align: center;
+    }
+
+    .simulation {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 50px;
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffe69c;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .robux {
+      width: 75px;
+      height: 75px;
+      margin: auto;
+      margin-bottom: 20px;
+      border-radius: 18px;
+      background: #18191d;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: #1476d4;
+    }
+
+    .description {
+      color: #667085;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .reward {
+      background: #f1f8ff;
+      border: 1px solid #d7e9fa;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+    }
+
+    .reward-number {
+      color: #1476d4;
+      font-size: 40px;
+      font-weight: bold;
+    }
+
+    .reward-label {
+      color: #60758b;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .claim {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    form {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 13px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd4df;
+      border-radius: 9px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #1476d4;
+    }
+
+    .claim-button {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 14px;
+      margin-top: 18px;
+      background: #1476d4;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .claim-button:hover {
+      background: #0e5fae;
+    }
+
+    .warning {
+      font-size: 10px;
+      color: #8a95a5;
+      margin-top: 17px;
+      line-height: 1.5;
+    }
+
+    #awareness {
+      display: none;
+    }
+
+    .shield {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .awareness-title {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .awareness-text {
+      color: #667085;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .red-flags {
+      text-align: left;
+      background: #f7f9fc;
+      border: 1px solid #e0e5eb;
+      padding: 20px;
+      border-radius: 13px;
+    }
+
+    .red-flags h3 {
+      margin-bottom: 12px;
+    }
+
+    .red-flags li {
+      margin: 10px 0;
+      line-height: 1.5;
+      color: #465467;
+    }
+
+    .restart {
+      width: 100%;
+      border: 1px solid #ccd4df;
+      background: white;
+      border-radius: 9px;
+      padding: 13px;
+      margin-top: 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ROBUX SIMULATION -->
+
+  <div class="card" id="loginCard">
+
+    <div class="simulation">
+      SECURITY AWARENESS SIMULATION
+    </div>
+
+    <div class="robux">
+      R$
+    </div>
+
+    <h1>
+      You won <span>500 Robux!</span>
+    </h1>
+
+    <p class="description">
+      Congratulations! Your account has been
+      selected for a limited Robux reward.
+    </p>
+
+    <div class="reward">
+
+      <div class="reward-number">
+        500
+      </div>
+
+      <div class="reward-label">
+        ROBUX REWARD
+      </div>
+
+    </div>
+
+    <p class="claim">
+      Enter your details to claim your reward.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="username">
+        Username
+      </label>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Enter username"
+        autocomplete="off"
+      >
+
+      <label for="nickname">
+        Nickname
+      </label>
+
+      <input
+        type="text"
+        id="nickname"
+        placeholder="Enter nickname"
+        autocomplete="off"
+      >
+
+      <button
+        type="submit"
+        class="claim-button"
+      >
+        Claim 500 Robux
+      </button>
+
+    </form>
+
+    <p class="warning">
+      Security awareness simulation.
+      Do not enter passwords or other sensitive information.
+    </p>
+
+  </div>
+
+
+  <!-- AWARENESS RESULT -->
+
+  <div class="card" id="awareness">
+
+    <div class="shield">
+      🛡️
+    </div>
+
+    <div class="simulation">
+      PHISHING AWARENESS TEST
+    </div>
+
+    <h2 class="awareness-title">
+      This was a simulated phishing page.
+    </h2>
+
+    <p class="awareness-text">
+      Your interaction has been recorded for the
+      awareness exercise. The page does not collect
+      passwords or authentication information.
+    </p>
+
+    <div class="red-flags">
+
+      <h3>
+        🚩 Red flags
+      </h3>
+
+      <ul>
+
+        <li>
+          <strong>Unexpected reward:</strong>
+          Free currency is a common phishing lure.
+        </li>
+
+        <li>
+          <strong>Emotional pressure:</strong>
+          Excitement can cause people to act quickly.
+        </li>
+
+        <li>
+          <strong>Request for information:</strong>
+          Always question why a page needs your details.
+        </li>
+
+        <li>
+          <strong>Verify the destination:</strong>
+          Check the real website before interacting.
+        </li>
+
+      </ul>
+
+    </div>
+
+    <button
+      class="restart"
+      onclick="restartTest()"
+    >
+      Run Test Again
+    </button>
+
+  </div>
+
+</div>
+
+
+<script>
+
+  /*
+   * PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE.
+   */
+
+  const GOOGLE_SHEETS_URL =
+    "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+
+
+  /*
+   * Generate an anonymous participant ID.
+   */
+
   function getParticipantId() {
 
-  let id =
-    localStorage.getItem(
-      "awarenessParticipantId"
-    );
+    let id =
+      localStorage.getItem(
+        "awarenessParticipantId"
+      );
 
-  if (!id) {
+    if (!id) {
 
-    id =
-      "P-" +
-      crypto.randomUUID()
-        .replaceAll("-", "")
-        .substring(0, 8);
+      id =
+        "P-" +
+        crypto.randomUUID()
+          .replaceAll("-", "")
+          .substring(0, 8);
 
-    localStorage.setItem(
-      "awarenessParticipantId",
-      id
-    );
+      localStorage.setItem(
+        "awarenessParticipantId",
+        id
+      );
+
+    }
+
+    return id;
   }
 
-  return id;
-}
+
+  /*
+   * Encode text using Base64.
+   *
+   * IMPORTANT:
+   * Base64 is encoding, NOT encryption.
+   */
+
+  function encodeText(text) {
+
+    return btoa(
+      unescape(
+        encodeURIComponent(text)
+      )
+    );
+
+  }
+
+
+  /*
+   * Send awareness result.
+   */
+
+  async function sendResult(
+    eventName,
+    result,
+    score
+  ) {
+
+    const username =
+      document
+        .getElementById("username")
+        .value
+        .trim();
+
+    const nickname =
+      document
+        .getElementById("nickname")
+        .value
+        .trim();
+
+
+    const data = {
+
+      participantId:
+        getParticipantId(),
+
+      usernameEncoded:
+        encodeText(username),
+
+      nicknameEncoded:
+        encodeText(nickname),
+
+      event:
+        eventName,
+
+      scenario:
+        "500 Robux Reward",
+
+      result:
+        result,
+
+      score:
+        score
+
+    };
+
+
+    try {
+
+      await fetch(
+        GOOGLE_SHEETS_URL,
+        {
+
+          method: "POST",
+
+          mode: "no-cors",
+
+          headers: {
+            "Content-Type":
+              "text/plain;charset=utf-8"
+          },
+
+          body:
+            JSON.stringify(data)
+
+        }
+      );
+
+    }
+
+    catch (error) {
+
+      console.log(
+        "Could not record awareness result."
+      );
+
+    }
+
+  }
+
+
+  /*
+   * Claim button.
+   */
+
+  const loginForm =
+    document.getElementById(
+      "loginForm"
+    );
+
+  const loginCard =
+    document.getElementById(
+      "loginCard"
+    );
+
+  const awareness =
+    document.getElementById(
+      "awareness"
+    );
+
+
+  loginForm.addEventListener(
+    "submit",
+    function(event) {
+
+      event.preventDefault();
+
+
+      sendResult(
+        "Claim button clicked",
+        "Clicked",
+        0
+      );
+
+
+      loginCard.style.display =
+        "none";
+
+      awareness.style.display =
+        "block";
+
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+  );
+
+
+  /*
+   * Restart.
+   */
+
+  function restartTest() {
+
+    awareness.style.display =
+      "none";
+
+    loginCard.style.display =
+      "block";
+
+    loginForm.reset();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+</script>
+
+</body>
+
+</html>
+const GOOGLE_SHEETS_URL =
+  https://script.google.com/macros/s/AKfycbyjq5thMWJMcwMJrYVTrHCTYZyEedDcUeghm1St3XieronOTUMJpQCo_ytOlkhw9q8r/exec;
